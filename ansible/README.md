@@ -16,10 +16,6 @@ attempt at making management of the infrastructure less opaque.
 The DNS primary runs on atlas and is configured using the `pdns` role.
 Interacting with zone data is done using the `pdnsutil` on the shell on atlas.
 
-**Important**: `pdnsutil` MUST be run as the pdns user, since it accesses the
-LMDB files directly. Running it as root can cause issues with pdns because it
-might create temporary LMDB files with the wrong permissions.
-
 ### Adding a zone
 
 Creating zones is done via ansible. Add the zone to the `pdns_zones_v2` list in
